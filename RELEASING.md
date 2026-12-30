@@ -17,11 +17,11 @@ The one-time setup (environment `nuget`, Trusted Publishing policy, `NUGET_USER`
 
 ## Local packages
 
-`version.props` holds the version of local builds only; it is never published. To run the integration tests against local packages:
+A local build has the version `9999.0.0`; it is never published. To run the integration tests against local packages:
 
 ```sh
 dotnet pack SerilogSinksInMemory.slnx -c Release -o packages
 dotnet test -c Release --project test/Serilog.Sinks.InMemory.Assertions.Tests.Integration.Shouldly4
 ```
 
-After a change, delete `packages` and the `9999.0.0-local` folders of these packages in the NuGet cache (`dotnet nuget locals global-packages --list`), or the old packages are tested again.
+After a change, delete `packages` and the `9999.0.0` folders of these packages in the NuGet cache (`dotnet nuget locals global-packages --list`), or the old packages are tested again.

@@ -7,12 +7,6 @@
     <Description>Serilog-specific adapter discovery and runtime selection for assertion frameworks</Description>
   </PropertyGroup>
 
-  <!-- Filename must match PackageId: DragoAnt.Assertions.Serilog.targets -->
-  <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)build\DragoAnt.Assertions.Serilog.buildTransitive.targets" Pack="true"
-          PackagePath="buildTransitive\DragoAnt.Assertions.Serilog.targets" />
-  </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\DragoAnt.Assertions\DragoAnt.Assertions.csproj" />
     <ProjectReference Include="..\DragoAnt.Assertions.Serilog.Abstractions\DragoAnt.Assertions.Serilog.Abstractions.csproj" />

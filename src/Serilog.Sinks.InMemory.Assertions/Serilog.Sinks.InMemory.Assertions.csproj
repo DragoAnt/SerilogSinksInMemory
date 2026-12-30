@@ -12,7 +12,7 @@
 
   <!-- Filename must match PackageId: $(NuGetPackageIdPrefix).Serilog.Sinks.InMemory.Assertions.targets -->
   <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)build\Serilog.Sinks.InMemory.Assertions.buildTransitive.targets" Pack="true"
+    <None Include="$(MSBuildThisFileDirectory)buildTransitive.targets" Pack="true"
           PackagePath="buildTransitive\$(NuGetPackageIdPrefix).Serilog.Sinks.InMemory.Assertions.targets" />
   </ItemGroup>
 

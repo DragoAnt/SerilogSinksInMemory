@@ -1,3 +1,5 @@
+using System.Globalization;
+
 // ReSharper disable CoVariantArrayConversion
 
 namespace DragoAnt.Assertions.FrameworkExtension;
@@ -23,14 +25,14 @@ public static class AssertionExtensions
         var message = failureMessage.Message;
         if (failureMessage.Args.Length != 0)
         {
-            message = string.Format(message, FormatArgs(failureMessage.Args));
+            message = string.Format(CultureInfo.InvariantCulture, message, FormatArgs(failureMessage.Args));
         }
 
         if (!string.IsNullOrWhiteSpace(because))
         {
             var becauseMessage = becauseArgs.Length == 0
                 ? because
-                : string.Format(because, becauseArgs);
+                : string.Format(CultureInfo.InvariantCulture, because, becauseArgs);
 
             message = $"{message} because {becauseMessage}";
         }
