@@ -1,38 +1,37 @@
 <Project>
+
   <PropertyGroup>
+    <DA_Team>observability</DA_Team>
     <!-- Prefix for NuGet package IDs: $(NuGetPackageIdPrefix).Serilog.Sinks.InMemory / .Assertions -->
     <NuGetPackageIdPrefix Condition="'$(NuGetPackageIdPrefix)'==''">DragoAnt</NuGetPackageIdPrefix>
-  </PropertyGroup>
-
-  <Import Project="$(MSBuildThisFileDirectory)version.props" />
-  <Import Project="$(MSBuildThisFileDirectory).msbuild\product.props" />
-
-  <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId Condition="'$(MSBuildProjectName)'=='Serilog.Sinks.InMemory' Or '$(MSBuildProjectName)'=='Serilog.Sinks.InMemory.Assertions'">$(NuGetPackageIdPrefix).$(MSBuildProjectName)</PackageId>
+    <Authors>Sander van Vliet;DragoAnt</Authors>
+    <Product>Serilog</Product>
+    <PackageIcon>images\icon.png</PackageIcon>
+    <PackageReadmeFile>package.readme.md</PackageReadmeFile>
     <IsPackable>false</IsPackable>
-    <LangVersion>latest</LangVersion>
-
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <TargetFramework>netstandard2.0</TargetFramework>
   </PropertyGroup>
+
+  <!-- One test project per assertion library, so each names its own; the SDK adds none. -->
+  <PropertyGroup>
+    <DASDK_TestsProjectNameRegex>\.Tests\.(Unit|Integration)(\.\w+)?$</DASDK_TestsProjectNameRegex>
+    <DASDK_TestsImplicitReferences>False</DASDK_TestsImplicitReferences>
+    <TargetFramework Condition="$(MSBuildProjectName.Contains('.Tests.'))">net10.0</TargetFramework>
+    <!-- PolySharp puts internal copies of BCL types into the libraries; the tests must not see them. -->
+    <InternalsVisibleToAllTestsProjects>False</InternalsVisibleToAllTestsProjects>
+  </PropertyGroup>
+
+  <Import Project="Sdk.props" Sdk="DragoAnt.Build.Sdk.Own" />
 
   <PropertyGroup>
-    <IsTestsProject>$([System.String]::Copy('$(MSBuildProjectName)').Contains('.Tests.'))</IsTestsProject>
+    <!-- A fork: the packages carry LICENSE's terms and no copyright line of their own. -->
+    <Copyright />
   </PropertyGroup>
 
-  <!-- PolySharp source-generates internal polyfills (nullable attributes, etc.) for netstandard2.0;
-       on net10.0+ the real types exist in the BCL and the generator emits nothing. -->
+  <!-- PolySharp source-generates internal polyfills (nullable attributes, etc.) for netstandard2.0. -->
   <ItemGroup Condition="'$(IsTestsProject)'!='True'">
     <PackageReference Include="PolySharp" PrivateAssets="all" />
   </ItemGroup>
 
-  <PropertyGroup Condition="'$(IsTestsProject)'=='True'">
-    <TargetFramework></TargetFramework>
-    <TargetFrameworks>net10.0</TargetFrameworks>
-    <IsPackable>false</IsPackable>
-    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
-    <EnableMicrosoftTestingPlatform>true</EnableMicrosoftTestingPlatform>
-    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
-  </PropertyGroup>
 </Project>

@@ -1,4 +1,6 @@
-﻿namespace Serilog.Sinks.InMemory.AssertionsFrameworkExtension;
+﻿using System.Globalization;
+
+namespace Serilog.Sinks.InMemory.AssertionsFrameworkExtension;
 
 public partial class LogEventPropertyValueAssertionsImpl : LogEventPropertyValueAssertions
 {
@@ -39,7 +41,7 @@ public partial class LogEventPropertyValueAssertionsImpl : LogEventPropertyValue
         => instance switch
         {
             ScalarValue scalarValue => scalarValue.Value,
-            _ => Subject.ToString(),
+            _ => Subject.ToString(null, CultureInfo.InvariantCulture),
         };
 
     public StructuredValueAssertions HavingADestructuredObject(string because = "", params object[] becauseArgs)

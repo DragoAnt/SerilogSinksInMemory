@@ -7,12 +7,6 @@
     <Description>Adapter discovery and runtime selection for assertion frameworks</Description>
   </PropertyGroup>
 
-  <!-- Filename must match PackageId: DragoAnt.Assertions.targets -->
-  <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)build\DragoAnt.Assertions.buildTransitive.targets" Pack="true"
-          PackagePath="buildTransitive\DragoAnt.Assertions.targets" />
-  </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\DragoAnt.Assertions.Abstractions\DragoAnt.Assertions.Abstractions.csproj" />
   </ItemGroup>
