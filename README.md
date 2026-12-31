@@ -33,6 +33,14 @@ dotnet add package DragoAnt.Serilog.Sinks.InMemory
 dotnet add package DragoAnt.Serilog.Sinks.InMemory.Assertions
 ```
 
+## Requirements
+
+| What | Needed |
+| --- | --- |
+| .NET | `netstandard2.0`: .NET, .NET Core 2.0 or later, and .NET Framework 4.6.2 or later |
+| Serilog | 4.3.1 or later |
+| For the assertions | FluentAssertions 5 to 8, AwesomeAssertions 8 or 9, or Shouldly 4 |
+
 ## Quick start
 
 ```csharp
