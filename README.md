@@ -1,12 +1,12 @@
 # DragoAnt.Serilog.Sinks.InMemory
 
-An in-memory Serilog sink for tests, with fluent log assertions that work the same on FluentAssertions, AwesomeAssertions and Shouldly.
-
 [![Build](https://img.shields.io/github/actions/workflow/status/DragoAnt/SerilogSinksInMemory/ci.yml?branch=main)](https://github.com/DragoAnt/SerilogSinksInMemory/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/DragoAnt.Serilog.Sinks.InMemory)](https://www.nuget.org/packages/DragoAnt.Serilog.Sinks.InMemory)
 [![Downloads](https://img.shields.io/nuget/dt/DragoAnt.Serilog.Sinks.InMemory)](https://www.nuget.org/packages/DragoAnt.Serilog.Sinks.InMemory)
 [![License](https://img.shields.io/github/license/DragoAnt/SerilogSinksInMemory)](https://github.com/DragoAnt/SerilogSinksInMemory/blob/main/LICENSE)
 ![.NET](https://img.shields.io/badge/.NET-netstandard2.0-512BD4)
+
+An in-memory Serilog sink for tests, with fluent log assertions that work the same on FluentAssertions, AwesomeAssertions and Shouldly.
 
 ## In short
 
@@ -32,6 +32,14 @@ You normally install only the first two; the rest come in as dependencies.
 dotnet add package DragoAnt.Serilog.Sinks.InMemory
 dotnet add package DragoAnt.Serilog.Sinks.InMemory.Assertions
 ```
+
+## Requirements
+
+| What | Needed |
+| --- | --- |
+| .NET | `netstandard2.0`: .NET, .NET Core 2.0 or later, and .NET Framework 4.6.2 or later |
+| Serilog | 4.3.1 or later |
+| For the assertions | FluentAssertions 5 to 8, AwesomeAssertions 8 or 9, or Shouldly 4 |
 
 ## Quick start
 
