@@ -1,12 +1,12 @@
 # DragoAnt.Serilog.Sinks.InMemory
 
-An in-memory Serilog sink for tests, with fluent log assertions that work the same on FluentAssertions, AwesomeAssertions and Shouldly.
-
 [![Build](https://img.shields.io/github/actions/workflow/status/DragoAnt/SerilogSinksInMemory/ci.yml?branch=main)](https://github.com/DragoAnt/SerilogSinksInMemory/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/DragoAnt.Serilog.Sinks.InMemory)](https://www.nuget.org/packages/DragoAnt.Serilog.Sinks.InMemory)
 [![Downloads](https://img.shields.io/nuget/dt/DragoAnt.Serilog.Sinks.InMemory)](https://www.nuget.org/packages/DragoAnt.Serilog.Sinks.InMemory)
 [![License](https://img.shields.io/github/license/DragoAnt/SerilogSinksInMemory)](https://github.com/DragoAnt/SerilogSinksInMemory/blob/main/LICENSE)
 ![.NET](https://img.shields.io/badge/.NET-netstandard2.0-512BD4)
+
+An in-memory Serilog sink for tests, with fluent log assertions that work the same on FluentAssertions, AwesomeAssertions and Shouldly.
 
 ## In short
 
